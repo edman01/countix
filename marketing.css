@@ -4,7 +4,6 @@
   --text: #4a546d;
   --blue: #2d50da;
   --paper: #f4f6fd;
-  --line: #dce1f0;
   --space: clamp(4rem, 7vw, 6.5rem);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -148,39 +147,6 @@ h1 span { color: var(--blue); }
 }
 .watch img { border-radius: 24% / 20%; }
 
-/* Interactive examples */
-.examples { background: var(--paper); }
-.samples { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); align-items: center; padding-block: 2.5rem; }
-.instructions h2 { font-size: clamp(1.55rem, 2.3vw, 2rem); letter-spacing: -.02em; }
-.instructions p { margin-top: .6rem; font-size: 1rem; }
-.sample { display: grid; justify-items: center; gap: .75rem; border-left: 1px solid #d5dbee; }
-.sample-name { display: flex; align-items: center; gap: .5rem; font-weight: 600; letter-spacing: -.015em; }
-.sample-name svg { width: 1.35rem; height: 1.35rem; color: var(--blue); }
-.stepper { display: flex; align-items: center; justify-content: center; }
-.stepper button, .viewer button {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  background: white;
-  color: var(--blue);
-  border-radius: 50%;
-  box-shadow: 0 1px 4px #17295012, 0 0 0 1px #dce1f0;
-}
-.stepper button { color: white; background: #45537a; box-shadow: none; }
-.stepper button:last-child { background: var(--blue); }
-.stepper button:active, .viewer button:active { transform: scale(.93); }
-.stepper button:disabled { opacity: .48; }
-.stepper output {
-  min-width: 2.35em;
-  font-weight: 700;
-  font-size: 2.25rem;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  line-height: 1.15;
-  letter-spacing: -.022em;
-}
-
 /* Device gallery */
 .tour { padding-block: var(--space); }
 .tour h2 { text-align: center; margin-bottom: clamp(2rem,4vw,3rem); }
@@ -248,7 +214,16 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer::backdrop { background: #090f27bb; backdrop-filter: blur(7px); }
 .viewer-head { display: flex; align-items: center; gap: 1rem; justify-content: space-between; padding: .75rem 1rem; }
 .viewer h2 { font-size: 1.05rem; line-height: 1.25; letter-spacing: -.02em; }
-.viewer button { background: var(--paper); box-shadow: none; color: var(--ink); }
+.viewer button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.viewer button:active { transform: scale(.93); }
 .viewer-body { display: grid; justify-items: center; background: #edf0f9; padding: 1rem; }
 .viewer-body img { width: auto; max-width: min(88vw, 52rem); max-height: 76vh; max-height: calc(91dvh - 7rem); object-fit: contain; }
 
@@ -256,12 +231,11 @@ html:has(.viewer[open]) { overflow: hidden; }
   nav a:hover, .platforms a:hover, .link:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .26em; }
   .get:hover { background: var(--blue); }
   .badge:hover { opacity: .82; }
-  .stepper button:hover { box-shadow: 0 0 0 3px #b5c3fb; }
   .device-picture:hover > svg { background: var(--blue); color: white; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .get, .badge, .stepper button, .device-picture > svg { transition: background .16s, color .16s, opacity .16s, box-shadow .16s, transform .16s; }
+  .get, .badge, .device-picture > svg { transition: background .16s, color .16s, opacity .16s, box-shadow .16s, transform .16s; }
 }
 
 @media (max-width: 67rem) {
@@ -276,10 +250,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   .badge { width: 9.5rem; }
   .showcase .phone { border-width: .4rem; }
   .showcase .watch { border-width: .4rem; }
-  .samples { grid-template-columns: repeat(3, 1fr); gap: 1.6rem 0; padding-block: 2rem; }
-  .instructions { text-align: center; grid-column: 1 / -1; }
-  .instructions p { margin-top: .4rem; }
-  .sample:nth-child(2) { border-left: none; }
   .comparison { gap: 4%; }
   .comparison p, .devices p { font-size: 1rem; }
   .device-picture > svg { right: .6rem; bottom: .6rem; }
@@ -287,7 +257,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 54rem) {
   .top { gap: 1rem; }
   .top nav { gap: 1.1rem; }
-  .top nav a:first-child { display: none; }
   .hero-inner { padding-block: 1.5rem 2.25rem; }
   .platforms a { font-size: .8125rem; }
   .platforms svg { width: 1.05rem; }
@@ -326,13 +295,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   .badge { width: 9rem; }
   .showcase { width: min(100%, 24rem); }
   .showcase > .phone { left: 18%; }
-  .samples { grid-template-columns: 1fr; gap: 0; padding-block: 2.25rem 1.5rem; }
-  .instructions { text-align: left; margin-bottom: .95rem; }
-  .sample { display: flex; justify-content: space-between; gap: .25rem; padding-block: .9rem; border: 0; }
-  .sample + .sample { border-top: 1px solid var(--line); }
-  .sample-name { font-size: .9375rem; gap: .4rem; }
-  .stepper output { font-size: 1.675rem; min-width: 2.25em; }
-  .stepper svg { width: 1.3rem; height: 1.3rem; }
   .devices { grid-template-columns: 100%; gap: 2.5rem; }
   .device-picture .watch-body { display: block; }
   .devices h3 { margin-top: 1.2rem; }
@@ -360,14 +322,10 @@ html:has(.viewer[open]) { overflow: hidden; }
   .platforms a { font-size: .81rem; }
   .actions { gap: .8rem; }
   .badge { width: 8.5rem; }
-  .sample-name { font-size: .85rem; }
-  .sample-name svg { width: 1.05rem; }
-  .stepper output { min-width: 2em; font-size: 1.5rem; }
   th, td { font-size: .81rem; }
   .showcase .watch { border-width: .32rem; }
 }
 @media (max-width: 21rem) {
-  .sample-name svg { display: none; }
   .actions .link { font-size: .86rem; }
   .device-picture .phone { width: 44%; }
   .device-picture .tablet { width: 76%; }
