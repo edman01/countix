@@ -22,9 +22,42 @@
   <link rel="icon" type="image/png" href="./assets/countix-icon.png">
   <link rel="apple-touch-icon" href="./assets/countix-icon.png">
   <link rel="stylesheet" href="./marketing.css">
+  <style>
+    img[src$="/watch-counter.webp"], img[src$="/watch-saved.webp"] {
+      filter: url(#watch-display);
+    }
+  </style>
   <script src="./tour.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="watch-display" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <!-- Flatten the Watch gradient (RGB 20–33) to OLED black. Keep midtones and whites. -->
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 0 0 .20 .26667 .33333 .4 .46667 .53333 .6 .66667 .73333 .8 .86667 .93333 1"/>
+          <feFuncG type="table" tableValues="0 0 0 .20 .26667 .33333 .4 .46667 .53333 .6 .66667 .73333 .8 .86667 .93333 1"/>
+          <feFuncB type="table" tableValues="0 0 0 .20 .26667 .33333 .4 .46667 .53333 .6 .66667 .73333 .8 .86667 .93333 1"/>
+        </feComponentTransfer>
+        <!-- Match the iPhone controls (#FF453A and #30D158) while keeping grays neutral. -->
+        <feColorMatrix type="matrix" result="counter" values="
+           1.42647 -0.28247 -0.14400 0 0
+           0.04309  1.50302 -0.54611 0 0
+          -0.10552 -0.10122  1.20673 0 0
+           0        0        0       1 0"/>
+        <!-- Keep the gray back and reset controls distinct from the darker top of the gradient. -->
+        <feComponentTransfer in="SourceGraphic" y="0%" height="23%" result="navigation">
+          <feFuncR type="table" tableValues="0 0 .2 .3 .4 .5 .6 .7 .8 .9 1"/>
+          <feFuncG type="table" tableValues="0 0 .2 .3 .4 .5 .6 .7 .8 .9 1"/>
+          <feFuncB type="table" tableValues="0 0 .2 .3 .4 .5 .6 .7 .8 .9 1"/>
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode in="counter"/>
+          <feMergeNode in="navigation"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="shell top">
